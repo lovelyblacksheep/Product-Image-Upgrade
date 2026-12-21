@@ -1,0 +1,61 @@
+{
+  "_about": "Steps for each product type. Turn a step off with \"on\": false. The app reads this file again when it changes; no restart needed. Originals are never changed by any step.",
+
+  "inbox": {
+    "_about": "inbox/clothes/<SKU>/ and inbox/general/<SKU>/ on the server. A folder starts when it has not changed for settle_seconds.",
+    "settle_seconds": 60,
+    "scan_every_seconds": 10
+  },
+
+  "checks": {
+    "min_short_side": 800,
+    "edge_touch_fraction": 0.02,
+    "nearly_empty_fraction": 0.01,
+    "low_contrast_delta_e": 12,
+    "uncertain_edge_share": 0.25
+  },
+
+  "flux": {
+    "_about": "FLUX is loaded only when clothes need it, and unloaded after this many idle seconds with no clothes waiting.",
+    "unload_after_idle_seconds": 300
+  },
+
+  "types": {
+    "clothes": {
+      "label": "Clothes",
+      "canvas": [1280, 1664],
+      "margin_x": 0.07,
+      "margin_y": 0.05,
+      "steps": {
+        "sort":               {"on": true, "_about": "skip exact copies, near-duplicates and small thumbnails; at most 8 photos"},
+        "names":              {"on": true, "_about": "a file named front, side, back or detail sets the view"},
+        "label":              {"on": true, "_about": "the model labels photos whose name says nothing"},
+        "background_removal": {"on": true, "closeups": "keep", "_about": "BiRefNet; close-ups keep their background unless you choose otherwise per photo"},
+        "center":             {"on": true, "_about": "same canvas, scale and margins for every photo"},
+        "thumbnail":          {"on": true, "method": "m1", "mannequin": "front_hip", "size": "large", "versions": 2, "more": 2},
+        "thumbnail_cutout":   {"on": true, "_about": "the approved thumbnail cut out onto the same white canvas"},
+        "color_match":        {"on": true, "max_dL": 8, "max_da": 6, "max_db": 6, "_about": "plain colour maths (Lab), coat area only, limited per channel"},
+        "export":             {"on": true, "auto": true, "_about": "to ready/<SKU>/ when approved"}
+      }
+    },
+    "general": {
+      "label": "General",
+      "canvas": [1600, 1600],
+      "margin_x": 0.06,
+      "margin_y": 0.06,
+      "steps": {
+        "sort":               {"on": true},
+        "names":              {"on": true},
+        "background_removal": {"on": true, "closeups": "keep"},
+        "center":             {"on": true},
+        "first_photo_thumbnail": {"on": true, "_about": "the first photo is 01_thumbnail; no FLUX, no mannequin, no view labeling"},
+        "export":             {"on": true, "auto": true}
+      }
+    }
+  },
+
+  "later": {
+    "upscale":           {"available": false, "note": "Not available yet. Not built; no model downloaded."},
+    "remove_reflection": {"available": false, "note": "Not available yet. Not built; no model downloaded."}
+  }
+}

@@ -1,0 +1,4 @@
+Change the pose of the mannequin in image 1 to match the pose of the
+mannequin in image 2. Keep the clothing from image 1 exactly the same: color,
+length, fit, fabric and every visible detail. Use the white mannequin and
+plain background from image 2. Realistic studio photo.

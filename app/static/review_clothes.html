@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Review clothes · Coat pipeline</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/static/app.css">
+<style>
+.stage{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.card{background:#fff;border:3px solid #ddd;border-radius:8px;padding:6px;text-align:center;font-size:13px}
+.card img{height:62vh;max-width:30vw;object-fit:contain;background:#f4f4f4;border-radius:4px;display:block}
+.card.real{border-color:#888}.card.rej{opacity:.4}.card.ok{border-color:#2a8a2a}
+.card .ph{height:62vh;width:22vw;display:flex;align-items:center;justify-content:center;background:#f2f2f2;color:#777}
+.key{display:inline-block;min-width:18px;padding:1px 6px;border:1px solid #999;border-bottom-width:2px;border-radius:4px;background:#fafafa;font:12px monospace}
+.keys{font-size:12px;color:#444;line-height:2}
+.fl{font-size:12px;border-radius:4px;padding:3px 6px;margin:3px 0;background:#fff7d1;border:1px solid #e3c95a}
+.fl.block{background:#fde3df;border-color:#d9776b}
+#last img{height:220px;object-fit:contain;background:#fff;border:1px solid #ddd;border-radius:4px}
+</style></head>
+<body>
+<main>
+<div class="row" style="justify-content:space-between;align-items:baseline">
+  <h1 id="title">Review clothes</h1><span class="small muted" id="count"></span>
+</div>
+<div class="keys">
+  <span class="key">1</span>–<span class="key">9</span> approve that version ·
+  <span class="key">R</span> reject all versions shown ·
+  <span class="key">M</span> make 2 more after rejecting all (or the first versions if there are none) ·
+  <span class="key">F</span> use the real front photo as 01 ·
+  <span class="key">←</span> <span class="key">→</span> previous / next product ·
+  <span class="key">O</span> open the product page
+</div>
+<div id="flags"></div>
+<div class="stage" id="stage"></div>
+<section class="panel" id="last" hidden style="margin-top:14px">
+  <h2>Last approved: <span id="lastSku"></span></h2>
+  <div class="row" style="gap:10px;align-items:flex-start">
+    <div><img id="lReal"><div class="small">real front</div></div>
+    <div><img id="lBefore"><div class="small">thumbnail cut out, before colour match</div></div>
+    <div><img id="lAfter"><div class="small">after (exported)</div></div>
+    <div class="small" id="lRep" style="max-width:320px"></div>
+  </div>
+</section>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/review_clothes.js"></script>
+</body></html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Library · Coat pipeline</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/static/app.css"></head>
+<body>
+<main>
+<h1>Library</h1>
+<section class="panel">
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <h2>Mannequins</h2>
+    <label class="small"><input type="checkbox" id="showArch"> show archived</label>
+  </div>
+  <div class="row" style="align-items:flex-end;margin-bottom:12px">
+    <label class="f">Name<input type="text" id="mName"></label>
+    <label class="f" style="max-width:140px">View<select id="mView"><option>front</option><option>side</option><option>back</option></select></label>
+    <label class="f">Photo (JPG, PNG or WebP, up to 30 MB)<input type="file" id="mFile" accept="image/jpeg,image/png,image/webp"></label>
+    <button class="primary" id="mUp">Upload</button>
+  </div>
+  <div id="whiteTasks"></div>
+  <div class="grid" id="mgrid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))"></div>
+</section>
+<section class="panel">
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <h2>Past jobs</h2><input type="search" id="q" placeholder="Search by coat name" style="min-width:260px">
+  </div>
+  <table id="jobs"></table>
+</section>
+</main>
+<div class="modal" id="cropModal"><div class="box">
+  <h2>Crop mannequin</h2>
+  <p class="small muted">Drag on the picture to draw the area to keep. The old picture is replaced by the crop; nothing is enlarged.</p>
+  <div class="cropwrap" id="cropWrap"><img id="cropImg" alt="mannequin to crop"><div class="cropbox" id="cropBox" hidden></div></div>
+  <div class="row" style="margin-top:10px;gap:6px"><button class="primary" id="cropOk" disabled>Save crop</button><button id="cropCancel">Cancel</button>
+    <span class="small muted" id="cropInfo"></span></div>
+</div></div>
+<script src="/static/common.js"></script>
+<script src="/static/library.js"></script>
+</body></html>

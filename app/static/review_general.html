@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Review general · Coat pipeline</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/static/app.css">
+<style>
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.gc{border:3px solid transparent;border-radius:8px;padding:4px;background:#fff;cursor:pointer;font-size:12px;position:relative}
+.gc.sel{border-color:#1f6fa8}.gc .img{height:230px;border-radius:4px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.gc img{max-width:100%;max-height:100%;object-fit:contain}
+.gc .chk{position:absolute;top:8px;left:8px;transform:scale(1.4)}
+.bg-white .img{background:#fff;border:1px solid #e3e3e3}.bg-black .img{background:#000}.bg-green .img{background:#00b140}
+.key{display:inline-block;min-width:18px;padding:1px 6px;border:1px solid #999;border-bottom-width:2px;border-radius:4px;background:#fafafa;font:12px monospace}
+.fl{font-size:11px;border-radius:4px;padding:2px 5px;margin-top:3px;background:#fff7d1;border:1px solid #e3c95a}
+.bgb.on{background:#1f6fa8;color:#fff}.bgb .key{color:#222}
+</style></head>
+<body class="bg-white">
+<main>
+<div class="row" style="justify-content:space-between;align-items:center">
+  <h1>Review general products</h1>
+  <div class="row" style="gap:6px">
+    Background: <button class="bgb on" data-bg="white">White <span class="key">W</span></button>
+    <button class="bgb" data-bg="black">Black <span class="key">B</span></button>
+    <button class="bgb" data-bg="green">Green <span class="key">G</span></button>
+  </div>
+</div>
+<p class="small muted">The first photo of each product, cut out (transparent PNG) on the background you choose, so edges
+  and holes are easy to check. Click to select. <span class="key">A</span> select all ·
+  <span class="key">C</span> clear · <span class="key">Enter</span> approve selected (they are exported to ready/) ·
+  double-click opens the product.</p>
+<div class="row" style="gap:6px;margin-bottom:10px"><button id="all">Select all</button><button id="none">Clear</button>
+  <button class="primary" id="approve" disabled>Approve selected</button><span class="small muted" id="state"></span></div>
+<div class="gg" id="grid"></div>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/review_general.js"></script>
+</body></html>

@@ -1,0 +1,6 @@
+Dress the mannequin in image 1 in the coat from image 2. Keep the mannequin's
+pose, camera angle and background unchanged. The coat keeps its own thickness
+and loose shape and is not molded to the body. It is identical to the coat in
+image 2: same color, length, fabric and construction, with every visible
+feature in the same place, size and number. Realistic studio product photo.
+Coat facts: {facts}

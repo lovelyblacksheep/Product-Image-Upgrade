@@ -1,0 +1,235 @@
+{
+ "_note": "Erase regions for prepare_coats.py, in pixels of each coat's front.jpg. Inside a polygon only pixels matching 'rule' are erased: 'wood' = tan/orange wood, 'light' = luminance above 'min_lum' (cream form, white mannequin), 'all' = everything, 'form' = cream dress form incl. shaded side (brown fabric kept), 'notdark' = everything brighter than 'keep_below'. Dark coat, lining, cords and cuffs inside a polygon are kept by the light/wood rules.",
+ "brown_parka": [
+  {
+   "name": "knob",
+   "rule": "wood",
+   "poly": [
+    [
+     448,
+     98
+    ],
+    [
+     502,
+     98
+    ],
+    [
+     506,
+     238
+    ],
+    [
+     444,
+     238
+    ]
+   ]
+  },
+  {
+   "name": "knob disc and dress form",
+   "rule": "form",
+   "poly": [
+    [
+     378,
+     238
+    ],
+    [
+     565,
+     238
+    ],
+    [
+     565,
+     300
+    ],
+    [
+     562,
+     340
+    ],
+    [
+     528,
+     385
+    ],
+    [
+     506,
+     470
+    ],
+    [
+     468,
+     470
+    ],
+    [
+     450,
+     420
+    ],
+    [
+     400,
+     365
+    ],
+    [
+     378,
+     300
+    ]
+   ]
+  },
+  {
+   "name": "left wooden hand",
+   "rule": "notdark",
+   "poly": [
+    [
+     85,
+     1290
+    ],
+    [
+     190,
+     1290
+    ],
+    [
+     190,
+     1412
+    ],
+    [
+     85,
+     1412
+    ]
+   ],
+   "keep_below": 45
+  },
+  {
+   "name": "right wooden hand",
+   "rule": "notdark",
+   "poly": [
+    [
+     778,
+     1272
+    ],
+    [
+     892,
+     1272
+    ],
+    [
+     892,
+     1398
+    ],
+    [
+     778,
+     1398
+    ]
+   ],
+   "keep_below": 45
+  },
+  {
+   "name": "stand pole",
+   "rule": "wood",
+   "poly": [
+    [
+     440,
+     1474
+    ],
+    [
+     560,
+     1474
+    ],
+    [
+     560,
+     1528
+    ],
+    [
+     440,
+     1528
+    ]
+   ]
+  }
+ ],
+ "black_puffer": [
+  {
+   "name": "mannequin neck",
+   "rule": "light",
+   "min_lum": 120,
+   "poly": [
+    [
+     232,
+     0
+    ],
+    [
+     352,
+     0
+    ],
+    [
+     352,
+     64
+    ],
+    [
+     232,
+     64
+    ]
+   ]
+  },
+  {
+   "name": "left hand",
+   "rule": "light",
+   "min_lum": 120,
+   "poly": [
+    [
+     68,
+     584
+    ],
+    [
+     152,
+     584
+    ],
+    [
+     152,
+     698
+    ],
+    [
+     68,
+     698
+    ]
+   ]
+  },
+  {
+   "name": "right hand",
+   "rule": "light",
+   "min_lum": 120,
+   "poly": [
+    [
+     448,
+     572
+    ],
+    [
+     512,
+     572
+    ],
+    [
+     512,
+     692
+    ],
+    [
+     448,
+     692
+    ]
+   ]
+  },
+  {
+   "name": "trousers below hem",
+   "rule": "all",
+   "poly": [
+    [
+     140,
+     706
+    ],
+    [
+     462,
+     706
+    ],
+    [
+     462,
+     721
+    ],
+    [
+     140,
+     721
+    ]
+   ]
+  }
+ ],
+ "grey_coat": []
+}

@@ -1,0 +1,21 @@
+# Data, images and results stay local (not in git)
+backups/
+output/
+input/
+appdata/
+prepared/
+ready/
+models/
+logs/
+inbox/
+
+# Python and environments
+__pycache__/
+*.pyc
+.venv*/
+venv/
+
+# Secrets, just in case
+.env
+*.key
+id_*

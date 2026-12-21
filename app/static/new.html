@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>New job · Coat pipeline</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/static/app.css"></head>
+<body>
+<main>
+<h1>New job</h1>
+
+<section class="panel" id="p-upload">
+  <h2>1. Coat photo</h2>
+  <div class="row">
+    <label class="f" style="max-width:320px">Coat name (used for search)
+      <input type="text" id="coatName" placeholder="e.g. brown parka"></label>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <div class="drop" id="dropFront"><b>Front photo</b> (required)<br>Drop a JPG, PNG or WebP here, or click to choose<div class="small muted" id="frontName"></div></div>
+    <div class="drop" id="dropBack"><b>Back photo</b> (optional)<br>Used only for mannequins marked as back view<div class="small muted" id="backName"></div></div>
+  </div>
+  <div class="small muted" style="margin-top:6px">For a whole product folder (thumbnail + real photos), use the <a href="/products">Products</a> page.</div>
+  <input type="file" id="fileFront" accept="image/jpeg,image/png,image/webp" hidden>
+  <input type="file" id="fileBack" accept="image/jpeg,image/png,image/webp" hidden>
+  <div style="margin-top:10px"><button class="primary" id="btnUpload" disabled>Upload and cut out</button>
+    <span class="muted small" id="upState"></span></div>
+  <div id="upWarn"></div>
+</section>
+
+<section class="panel" id="p-cutout" hidden>
+  <h2>2. Check the cutout</h2>
+  <p class="muted small">Everything that is not the coat should be removed (stand, dress form, hands, neck, trousers).
+    Faded areas are removed; full-colour areas are kept. Your uploaded photo is never changed.</p>
+  <div class="row" id="sideTabs" style="margin-bottom:8px"></div>
+  <div class="editor">
+    <div class="canvaswrap" id="cwrap"><canvas id="cv"></canvas></div>
+    <div class="tools">
+      <div class="row" style="gap:6px"><button id="tErase" class="on">Erase</button><button id="tRestore">Restore</button></div>
+      <label class="f">Brush size <input type="range" id="brush" min="3" max="200" value="30"><span class="small" id="brushV">30 px</span></label>
+      <button id="tUndo" disabled>Undo</button>
+      <button id="tReset">Back to automatic cutout</button>
+      <button id="tSave" class="primary" disabled>Save cutout</button>
+      <span class="small muted" id="maskState"></span>
+      <div class="small muted">Tip: zoom the browser (Ctrl +) for fine edges.</div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p-mann" hidden>
+  <h2>3. Mannequins</h2>
+  <div class="grid" id="mgrid"></div>
+  <details style="margin-top:10px"><summary>Upload a new mannequin</summary>
+    <div class="row" style="margin-top:8px;align-items:flex-end">
+      <label class="f">Name<input type="text" id="mName"></label>
+      <label class="f">View<select id="mView"><option>front</option><option>side</option><option>back</option></select></label>
+      <label class="f">Photo<input type="file" id="mFile" accept="image/jpeg,image/png,image/webp"></label>
+      <button id="mUp">Add to library</button>
+    </div></details>
+</section>
+
+<section class="panel" id="p-details" hidden>
+  <h2>4. Coat details <span class="small muted" style="font-weight:normal">(optional; empty by default)</span></h2>
+  <div class="row">
+    <label class="f">Color<input type="text" id="dColor" placeholder="e.g. dark charcoal grey"></label>
+    <label class="f">Length<select id="dLength"><option value="">(not set)</option><option>waist</option><option>hip</option>
+      <option>upper thigh</option><option>mid-thigh</option><option>knee</option></select></label>
+    <label class="f">Closure<input type="text" id="dClosure" placeholder="e.g. full-length front zip"></label>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <label class="f">Collar or hood<input type="text" id="dCollar" placeholder="e.g. open hood, no separate collar"></label>
+    <label class="f">Pockets<input type="text" id="dPockets" placeholder="e.g. two angled flap pockets"></label>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <label class="f">Badge or logo<input type="text" id="dBadge" placeholder="e.g. one small dark badge (leave empty if none)"></label>
+    <label class="f">Badge or logo position<input type="text" id="dBadgePos" placeholder="e.g. upper sleeve at the viewer's right"></label>
+  </div>
+  <div class="row" style="margin-top:8px"><label class="f">Other<input type="text" id="dOther" placeholder="e.g. fur trim on the hood, black knit inner cuffs"></label></div>
+  <label class="f" style="margin-top:10px">Coat facts sent to the model (you can edit this)
+    <textarea id="facts"></textarea></label>
+  <div class="small muted" id="factsState"></div>
+  <button id="rebuild" style="margin-top:6px">Rebuild text from the form</button>
+</section>
+
+<section class="panel" id="p-go" hidden>
+  <h2>5. Generate</h2>
+  <div class="row" style="align-items:flex-end">
+    <label class="f" style="max-width:180px">Versions per pose<input type="number" id="versions" min="1" max="8" value="4"></label>
+    <label class="f" style="max-width:260px">Size<select id="size"><option value="standard">standard (about 896×1168)</option>
+      <option value="large">large (about 1280×1664)</option></select></label>
+  </div>
+  <p class="summary" id="summary"></p>
+  <div id="goWarn"></div>
+  <button class="primary" id="go" disabled>Generate</button>
+</section>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/new.js"></script>
+</body></html>

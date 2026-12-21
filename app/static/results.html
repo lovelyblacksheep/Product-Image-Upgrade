@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Results · Coat pipeline</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="/static/app.css"></head>
+<body>
+<main>
+<div id="pick" hidden class="panel"><h2>Recent jobs</h2><table id="recent"></table></div>
+<div id="job" hidden>
+  <div class="row" style="justify-content:space-between;align-items:center">
+    <h1 id="title"></h1>
+    <div class="row" style="gap:6px">
+      <button id="more">Make 4 more</button>
+      <button id="retry">Edit details and retry</button>
+      <a class="btn" id="zip">Download approved (ZIP)</a>
+      <button class="danger" id="cancel">Cancel job</button>
+    </div>
+  </div>
+  <div id="logo" class="logo-warn" hidden>Check the logo text: this coat has a badge or logo. The model often
+    changes small lettering, so compare it with the original before approving.</div>
+  <div class="panel" style="margin-top:10px">
+    <div class="row" style="justify-content:space-between"><span id="prog"></span><span id="queue" class="muted"></span></div>
+    <div class="progress"><div id="bar"></div></div>
+  </div>
+  <div class="panel">
+    <div class="viewer">
+      <div class="vpane" id="paneA"><span class="cap">Original coat</span><img id="vOrig" alt="original coat"></div>
+      <div class="vpane" id="paneB"><span class="cap" id="capB">Result</span><img id="vRes" alt="selected result"></div>
+    </div>
+    <div class="small muted" style="margin-top:4px">Scroll to zoom, drag to pan: both pictures move together. Double-click to reset.
+      Click a result below to show it here.</div>
+  </div>
+  <div id="groups"></div>
+</div>
+</main>
+<script src="/static/common.js"></script>
+<script src="/static/results.js"></script>
+</body></html>
